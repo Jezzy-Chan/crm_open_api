@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: fxiaoke-integration
+
+fxiaoke:
+  # 生产环境请通过环境变量覆盖这些值，不要把真实密钥提交到代码仓库。
+  host: ${FXIAOKE_HOST:https://open.fxiaoke.com}
+  token-path: ${FXIAOKE_TOKEN_PATH:/oauth2.0/token}
+  app-id: ${FXIAOKE_APP_ID:mock-app-id}
+  app-secret: ${FXIAOKE_APP_SECRET:mock-app-secret}
+  permanent-code: ${FXIAOKE_PERMANENT_CODE:mock-permanent-code}
+
+  # 默认开启本地模拟，让示例项目开箱即用；接真实纷享销客时改为 false。
+  mock-enabled: ${FXIAOKE_MOCK_ENABLED:true}
+
+  # accessToken 过期前提前刷新，避免服务端和本地时钟差导致临界失败。
+  token-refresh-skew: PT2M
+
+  retry:
+    max-attempts: 3
+    initial-interval: 500
+    multiplier: 2.0
+    max-interval: 3000
+
+logging:
+  level:
+    root: INFO
+    com.example.fxiaoke: DEBUG

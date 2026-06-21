@@ -1,0 +1,28 @@
+crm:
+  gateway:
+    enabled: true
+    max-body-bytes: 1048576
+    public-paths:
+      - /actuator/**
+      - /error
+    security:
+      app-key-header: X-App-Key
+      timestamp-header: X-Timestamp
+      nonce-header: X-Nonce
+      signature-header: X-Signature
+      timestamp-tolerance: 5m
+      nonce-ttl: 10m
+      nonce-key-prefix: "crm:openapi:nonce:"
+      redis-fail-closed: true
+    rate-limit:
+      enabled: true
+      default-permits: 50
+      window: 1s
+      key-prefix: "crm:openapi:rate:"
+      redis-fail-open: true
+      include-http-method: false
+    # 生产环境请通过配置中心或环境变量注入真实 partner，不要把明文密钥提交到代码仓库。
+    # partners:
+    #   partner-app-key:
+    #     app-secret: ${CRM_GATEWAY_PARTNER_SECRET}
+    #     tenant-id: tenant-a
